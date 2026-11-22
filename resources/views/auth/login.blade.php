@@ -22,7 +22,7 @@
 
             <!-- Texte central accrocheur -->
             <div class="relative z-10 space-y-4">
-                <h1 class="text-4xl font-extrabold tracking-tight">Ravis de vous revoir !</h1>
+                <h1 class="text-4xl font-extrabold tracking-tight">Ravis de vous revoir parmi!</h1>
                 <p class="text-indigo-100 text-lg max-w-md">Connectez-vous pour accéder à votre espace, retrouver votre panier et suivre vos commandes en toute simplicité.</p>
             </div>
 
