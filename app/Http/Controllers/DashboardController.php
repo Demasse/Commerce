@@ -36,6 +36,6 @@ class DashboardController extends Controller
             ->latest()
             ->get();
 
-        return view('dashboard-orders', compact('user', 'orders'));
+        return view('commandes', compact('orders'));
     }
 }

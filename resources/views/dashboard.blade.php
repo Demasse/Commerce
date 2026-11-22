@@ -135,7 +135,7 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                 <div id="section-overview"
                     class="lg:col-span-2 bg-[#121816] border border-gray-800 rounded-2xl p-8 flex flex-col items-center justify-center text-center min-h-[300px]">
@@ -153,70 +153,6 @@
                         class="mt-6 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-lg text-sm">
                         Découvrir la boutique
                     </a>
-                </div>
-
-                <div id="section-orders" class="hidden lg:col-span-2 bg-[#121816] border border-gray-800 rounded-2xl p-6 space-y-4">
-                    <div class="flex justify-between items-center border-b border-gray-800 pb-4">
-                        <h3 class="text-lg font-bold text-white">Mes Commandes</h3>
-                        <span class="text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full font-semibold">
-                            {{ $orders->count() }} commande(s)
-                        </span>
-                    </div>
-
-                    @if($orders->isEmpty())
-                        <div class="py-12 flex flex-col items-center justify-center text-center">
-                            <div class="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mb-4 border border-emerald-500/20">
-                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                                </svg>
-                            </div>
-                            <h4 class="text-base font-bold text-white">Aucune commande pour l'instant</h4>
-                            <p class="text-sm text-gray-400 max-w-sm mt-1">
-                                Prêt à faire de bonnes affaires sur notre catalogue ? Parcourez nos produits dès maintenant.
-                            </p>
-                            <a href="{{ url('/') }}"
-                                class="mt-6 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-6 py-2.5 rounded-xl transition shadow-lg text-sm">
-                                Découvrir la boutique
-                            </a>
-                        </div>
-                    @else
-                        <div class="space-y-4">
-                            @foreach($orders as $order)
-                                <div class="bg-[#0b0f0e] border border-gray-800 rounded-xl p-4 space-y-3">
-                                    <div class="flex flex-wrap justify-between items-center gap-2">
-                                        <div>
-                                            <span class="text-sm font-extrabold text-white">{{ $order->reference }}</span>
-                                            <span class="text-xs text-gray-500 ml-2">{{ $order->created_at->format('d/m/Y H:i') }}</span>
-                                        </div>
-                                        <div class="flex items-center space-x-3">
-                                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                                                {{ $order->status }}
-                                            </span>
-                                            <span class="text-sm font-extrabold text-emerald-400">
-                                                {{ number_format($order->total_amount, 0, ',', ' ') }} XAF
-                                            </span>
-                                        </div>
-                                    </div>
-
-                                    <div class="border-t border-gray-800/80 pt-2 space-y-1 text-xs text-gray-400">
-                                        @foreach($order->items as $item)
-                                            <div class="flex justify-between">
-                                                <span>{{ $item->product_name }} &times; {{ $item->quantity }}</span>
-                                                <span class="text-gray-300 font-medium">{{ number_format($item->subtotal, 0, ',', ' ') }} XAF</span>
-                                            </div>
-                                        @endforeach
-                                    </div>
-
-                                    @if($order->invoice)
-                                        <div class="text-xs text-gray-400 pt-1">
-                                            Facture : <span class="text-white font-semibold">{{ $order->invoice->invoice_number }}</span>
-                                        </div>
-                                    @endif
-                                </div>
-                            @endforeach
-                        </div>
-                    @endif
                 </div>
 
                 <div id="section-invoices" class="hidden lg:col-span-2 bg-[#121816] border border-gray-800 rounded-2xl p-6 space-y-4">
@@ -264,7 +200,6 @@
                 </div>
 
             </div>
-
         </main>
     </div>
 
