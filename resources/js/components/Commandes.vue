@@ -43,19 +43,22 @@ const formatDate = (dateStr) => {
         </header>
 
         <main class="max-w-4xl mx-auto p-6 md:p-10">
-            <div class="bg-[#121816] border border-gray-800 rounded-2xl p-6 space-y-5 shadow-xl">
+            <div class="bg-[#121816] border border-gray-800 rounded-2xl p-6 space-y-4">
                 <div class="flex justify-between items-center border-b border-gray-800 pb-4">
-                    <div>
-                        <h1 class="text-xl font-extrabold text-white">Mes Commandes</h1>
-                        <p class="text-xs text-gray-400 mt-0.5">Historique complet de vos achats</p>
-                    </div>
-                    <span
-                        class="text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full font-semibold border border-emerald-500/20">
+                    <h3 class="text-lg font-bold text-white">Mes Commandes</h3>
+                    <span class="text-xs text-emerald-400 bg-emerald-500/10 px-3 py-1 rounded-full font-semibold">
                         {{ orders.length }} commande(s)
                     </span>
                 </div>
 
-                <div v-if="orders.length === 0" class="py-14 flex flex-col items-center justify-center text-center">
+                <div v-if="orders.length === 0" class="py-12 flex flex-col items-center justify-center text-center">
+                    <div
+                        class="w-14 h-14 bg-emerald-500/10 text-emerald-400 rounded-2xl flex items-center justify-center mb-4 border border-emerald-500/20">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                    </div>
                     <h4 class="text-base font-bold text-white">Aucune commande pour l'instant</h4>
                     <p class="text-sm text-gray-400 max-w-sm mt-1">
                         Prêt à faire de bonnes affaires sur notre catalogue ? Parcourez nos produits dès maintenant.
@@ -68,7 +71,7 @@ const formatDate = (dateStr) => {
 
                 <div v-else class="space-y-4">
                     <div v-for="order in orders" :key="order.id"
-                        class="bg-[#0b0f0e] border border-gray-800 rounded-xl p-5 space-y-3">
+                        class="bg-[#0b0f0e] border border-gray-800 rounded-xl p-4 space-y-3">
                         <div class="flex flex-wrap justify-between items-center gap-2">
                             <div>
                                 <span class="text-sm font-extrabold text-white">{{ order.reference }}</span>
@@ -85,7 +88,7 @@ const formatDate = (dateStr) => {
                             </div>
                         </div>
 
-                        <div class="border-t border-gray-800/80 pt-3 space-y-1.5 text-xs text-gray-400">
+                        <div class="border-t border-gray-800/80 pt-2 space-y-1 text-xs text-gray-400">
                             <div v-for="item in order.items" :key="item.id" class="flex justify-between">
                                 <span>{{ item.product_name }} &times; {{ item.quantity }}</span>
                                 <span class="text-gray-300 font-medium">{{ formatMoney(item.subtotal) }} XAF</span>

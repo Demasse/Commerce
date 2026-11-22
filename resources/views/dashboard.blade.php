@@ -32,14 +32,14 @@
                     <span>Tableau de bord</span>
                 </button>
 
-                <button type="button" onclick="showSection('orders')" id="nav-orders"
+                <a href="{{ route('orders.index') }}"
                     class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-white/5 hover:text-white border border-transparent text-left transition">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                     </svg>
                     <span>Mes Commandes</span>
-                </button>
+                </a>
 
                 <button type="button" onclick="showSection('invoices')" id="nav-invoices"
                     class="w-full flex items-center space-x-3 px-4 py-3 rounded-xl text-gray-400 hover:bg-white/5 hover:text-white border border-transparent text-left transition">
@@ -135,7 +135,7 @@
                 </div>
             </div>
 
-         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
 
                 <div id="section-overview"
                     class="lg:col-span-2 bg-[#121816] border border-gray-800 rounded-2xl p-8 flex flex-col items-center justify-center text-center min-h-[300px]">
@@ -205,10 +205,9 @@
 
     <script>
         function showSection(tab) {
-            const sections = ['overview', 'orders', 'invoices', 'favorites'];
+            const sections = ['overview', 'invoices', 'favorites'];
             const titles = {
                 overview: 'Mon Espace Client',
-                orders: 'Mes Commandes',
                 invoices: 'Mes Factures',
                 favorites: 'Mes Favoris'
             };
