@@ -33,3 +33,5 @@ Route::middleware('auth')->group(function () {
     // ... routes existantes du panier ...
     Route::post('/commandes', [OrderController::class, 'store'])->name('orders.store');
 });
+
+Route::get('/mes-commandes', [DashboardController::class, 'orders'])->name('orders.index');
