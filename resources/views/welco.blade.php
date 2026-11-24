@@ -22,7 +22,9 @@
             :routes="{{ json_encode([
                 'login' => route('login'),
                 'register' => route('register'),
-                'dashboard' => route('dashboard')
+                'dashboard' => route('dashboard'),
+                'ee' => route('ee')
+                ,
             ]) }}"
         ></accueil-page>
     </div>
