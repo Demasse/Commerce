@@ -23,7 +23,9 @@
                 'login' => route('login'),
                 'register' => route('register'),
                 'dashboard' => route('dashboard'),
-                'ee' => route('ee')
+                'ee' => route('ee'),
+                'tt' => route('ee')
+
                 ,
             ]) }}"
         ></accueil-page>
